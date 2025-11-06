@@ -1,0 +1,102 @@
+<!-- Caminho: /tool_bar.html -->
+
+<style>
+    /* ====================== NAV ====================== */
+    :root {
+        --header-h: 140px; /* já existe em home_paciente.css */
+        --toolbar-h: 84px; /* altura da toolbar */
+    }
+
+    /* Barra fixa logo abaixo do header */
+    nav {
+        position: fixed;
+        top: var(--header-h);
+        left: 0;
+        width: 100%;
+        height: var(--toolbar-h);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 24px;
+        background: #0f1b22;
+        color: #fff;
+        z-index: 30000; /* acima dos cards */
+        box-shadow: 0 4px 8px rgba(0,0,0,.4);
+    }
+
+    /* Empurra os cards para baixo da toolbar */
+    body {
+        padding-top: calc(var(--header-h) + var(--toolbar-h) + 16px);
+    }
+
+    /* Bloco esquerdo (hambúrguer + usuário) */
+    .nav-left {
+        display: flex;
+        flex-direction: column; /* hambúrguer em cima, usuário embaixo */
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    /* Ícone do hambúrguer */
+    #hamburger-icon {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 28px;
+        cursor: pointer;
+    }
+
+        #hamburger-icon span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: #fff;
+            border-radius: 2px;
+        }
+
+    /* Nome do usuário */
+    #usuario-container {
+        color: #ffd700;
+        font-size: 15px;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    /* Saudação e Data (lado direito) */
+    #greeting-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        text-align: right;
+        font-size: 14px;
+        color: #fff;
+    }
+  
+
+    /* (importante) evitar clipping/stacking nos wrappers dos cards */
+    .main-content, .cards-wrapper {
+        overflow: visible;
+    }
+
+</style>
+
+<!-- Menu de navegação -->
+<nav>
+    <!-- Bloco esquerdo (Hambúrguer + Usuário) -->
+    <div class="nav-left">
+        <div id="usuario-container">
+            Bem-vindo, <span id="nomeUsuario">Carregando...</span>
+        </div>
+    </div>
+
+    <!-- Saudação e Data -->
+    <div id="greeting-container">
+        <span id="greeting"></span>
+        <span id="date-time"></span>
+    </div>
+</nav>
+
+
+<!-- Font Awesome (ícones) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">

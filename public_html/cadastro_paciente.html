@@ -1,0 +1,131 @@
+<!-- Caminho: /public_html/home_paciente.html -->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="description" content="Plataforma de agendamento médico do Kairos ESI. Informe seus sintomas e agende consultas com especialistas.">
+
+    <title>Home do Paciente - Kairos ESI</title>
+    <!-- Link para o CSS do Select2 -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" rel="stylesheet" />
+
+    <!-- Carregar o FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+
+    <!-- Outros links e scripts do projeto -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
+
+    <!-- Seu CSS personalizado -->
+    <link rel="stylesheet" href="assets/css/styles.css?v=1.0.73">
+    <link rel="stylesheet" href="assets/css/cadastro_paciente.css?v=1.0.1">
+
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <div id="header"></div> <!-- Cabeçalho será carregado aqui -->
+
+    <!-- Toolbar -->
+    <div id="toolBar-container"></div>
+
+    <!-- Corpo da Página -->
+    <main class="main-content">
+        <section class="card-container">
+
+            <!-- card_cadastro_paciente.html -->
+            <div id="card_cadastro_paciente" class="card">
+                <h3>Cadastrar Paciente</h3>
+                <form id="formCadastroPaciente">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo:</label>
+                        <input type="text" id="nome" name="nome" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="data_nascimento">Data de Nascimento:</label>
+                        <input type="date" id="data_nascimento" name="data_nascimento" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cpf">CPF:</label>
+                        <input type="text" id="cpf" name="cpf" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefone">Telefone:</label>
+                        <input type="text" id="telefone" name="telefone" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cep">CEP:</label>
+                        <input type="text" id="cep" name="cep" class="form-control" required>
+                        <button type="button" id="consultarCepBtn" class="btn btn-primary">Consultar CEP</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="logradouro">Logradouro:</label>
+                        <input type="text" id="logradouro" name="logradouro" class="form-control" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bairro">Bairro:</label>
+                        <input type="text" id="bairro" name="bairro" class="form-control" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cidade">Cidade:</label>
+                        <input type="text" id="cidade" name="cidade" class="form-control" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="estado">Estado:</label>
+                        <input type="text" id="estado" name="estado" class="form-control" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="latitude">Latitude:</label>
+                        <input type="text" id="latitude" name="latitude" class="form-control" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="longitude">Longitude:</label>
+                        <input type="text" id="longitude" name="longitude" class="form-control" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tem_whatsapp">Tem WhatsApp:</label>
+                        <input type="checkbox" id="tem_whatsapp" name="tem_whatsapp">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="autoriza_mensagem_ativa">Autoriza mensagens ativas pelo WhatsApp:</label>
+                        <input type="checkbox" id="autoriza_mensagem_ativa" name="autoriza_mensagem_ativa">
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Cadastrar</button>
+                </form>
+            </div>
+
+
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <div id="footer"></div> <!-- Rodapé será carregado aqui -->
+    <!-- Inclua a biblioteca SweetAlert2 antes de alert.js -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Script JS -->
+    <script src="assets/js/alert.js?v=1.0.1"></script>
+    <script src="assets/js/cadastro_paciente.js?v=1.0.3" defer></script>
+</body>
+</html>

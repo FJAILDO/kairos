@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kairós ESI — Plataforma de Saúde Inteligente</title>
+    <link rel="icon" href="/assets/icons/favicon.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/assets/css/styles.css?v=1.0.17" />
+</head>
+<body>
+    <div id="splash-screen"></div> <!-- Tela de carregamento com a imagem -->
+
+    <header class="header">
+        <div class="logo">
+            <img src="/assets/icons/kairos_ESI.png" alt="Kairos Logo">
+        </div>
+        <div class="cta-buttons">
+            <a href="login.php">
+                <button class="btn-kairos entrar">Entrar</button>
+            </a>
+            <a href="cadastro.php">
+                <button class="btn-kairos aderir">Aderir</button>
+            </a>
+        </div>
+    </header>
+    <main>
+        <section class="hero-section">
+            <h1>Plataforma Inteligente de Saúde</h1>
+            <p>Integra agendamentos, telemedicina, exames e mobilidade em uma única jornada.</p>
+        </section>
+
+        <!-- Cards com imagens -->
+        <section class="grid-cards">
+            <div class="card">
+                <img src="/assets/img/kairos-tempo.jpg" alt="Kairos Tempo" class="card-img">
+                <h3>Gestão do Tempo</h3>
+                <p>Otimização de agendas e fluxos de trabalho.</p>
+            </div>
+            <div class="card">
+                <img src="/assets/img/kairos-custo.jpg" alt="Kairos Custo" class="card-img">
+                <h3>Controle de Custos</h3>
+                <p>Redução de custos com agendamentos eficientes.</p>
+            </div>
+            <div class="card">
+                <img src="/assets/img/kairos-mobilidade.jpg" alt="Kairos Mobilidade" class="card-img">
+                <h3>Mobilidade Inteligente</h3>
+                <p>Integração com serviços de transporte e acessibilidade.</p>
+            </div>
+            <div class="card">
+                <h3>Agendamento Inteligente</h3>
+                <p>Menos espera, melhor rota e confirmação com o plano.</p>
+            </div>
+            <div class="card">
+                <h3>Teleatendimento</h3>
+                <p>Consultas seguras e prontuário conectado.</p>
+            </div>
+            <div class="card">
+                <h3>Exames & Laudos</h3>
+                <p>Laudos compartilháveis com controle de acesso.</p>
+            </div>
+            <div class="card">
+                <h3>Fila em Tempo Real</h3>
+                <p>ETA de atendimento, aviso "hora de sair".</p>
+            </div>
+        </section>
+
+        <footer style="position: fixed; bottom: 0; left: 0; width: 100%; background-color: #2b2f37; color: #fff; text-align: center; padding: 10px 0; font-size: 10px;">
+            <p>&copy; 2025 Kairos ESI | Privacidade</p>
+        </footer>
+    </main>
+
+    <script>
+        // Função para remover o splash screen após 10 segundos
+        setTimeout(function () {
+            const splashScreen = document.getElementById('splash-screen');
+            if (splashScreen) {
+                splashScreen.style.display = 'none'; // Ocultar o splash screen após 10 segundos
+            }
+        }, 5000); // 5000 milissegundos = 5 segundos
+    </script>
+</body>
+</html>

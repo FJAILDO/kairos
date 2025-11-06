@@ -1,0 +1,620 @@
+/* Caminho: /public_html/assets/css/home_paciente.css */
+
+/* =========================================== TOKENS =========================================== */
+:root {
+    /* Cores */
+    --kairos-bg: #0f1b22;
+    --kairos-bg-2: #1e2a30;
+    --kairos-gold: #d4af37;
+    --kairos-text: #ffffff;
+    /* Altura do header (controla header e compensação do body) */
+    --header-h: 64px; /* você já redefiniu no fim do CSS */
+    /* Sombras */
+    --shadow-header: 0 4px 8px rgba(0,0,0,.3);
+    --toolbar-h: 80px; /* NOVO: altura visual da nav */
+}
+
+/* Empurra o conteúdo para baixo do header + toolbar */
+body {
+    padding-top: calc(var(--header-h) + var(--toolbar-h) + 16px) !important;
+}
+
+/* cards sempre abaixo na pilha */
+.card, .card-destaque {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================== GERAL =========================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    color: var(--kairos-text);
+    background-color: var(--kairos-bg);
+    margin: 0;
+    padding-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================================== HEADER FIXO =========================================== */
+header {
+    position: fixed;
+    inset: 0 0 auto 0; /* top:0; right:0; left:0; */
+    z-index: 1000;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 30px;
+    min-height: var(--header-h); /* garante caixa externa suficiente */
+    background-color: var(--kairos-bg);
+    color: var(--kairos-text);
+    box-shadow: var(--shadow-header);
+}
+
+    /* Logo dimensionada pela altura do header */
+    header .logo img {
+        height: calc(var(--header-h) - 20px); /* 20px = padding vertical total (10+10) */
+        width: auto;
+        display: block;
+        object-fit: contain;
+    }
+
+/* Texto opcional central, se existir em outra página */
+.header-text {
+    font-size: 1.4em;
+    width: 100%;
+    padding: 10px 20px;
+    margin: 0;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* =========================================== BOTÃO SAIR (redondo) =========================================== */
+.btn-kairos.sair {
+    background: transparent;
+    color: var(--kairos-gold);
+    border: 2px solid var(--kairos-gold);
+    /* Diâmetro confortável + respiro interno */
+    width: 60px;
+    height: 60px;
+    padding: 4px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px; /* tamanho do ícone FA */
+    line-height: 1;
+    box-sizing: border-box;
+    overflow: visible;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .3s ease, background-color .3s ease, color .3s ease;
+}
+
+    .btn-kairos.sair:hover {
+        background: var(--kairos-gold);
+        color: var(--kairos-bg);
+        box-shadow: 0 0 15px rgba(212,175,55,.6);
+    }
+
+    .btn-kairos.sair:active {
+        transform: scale(.96);
+    }
+
+    /* Ícone interno */
+    .btn-kairos.sair i {
+        color: currentColor;
+        pointer-events: none;
+        display: block;
+        line-height: 1;
+    }
+
+/* =============================================== FOOTER FIXO ============================================== */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--kairos-bg);
+    color: var(--kairos-text);
+    text-align: center;
+    padding: 10px;
+}
+
+/* =========================================== CONTEÚDO PRINCIPAL =========================================== */
+.main-content {
+    margin-top: 0 !important;
+    padding: 20px;
+    text-align: center;
+}
+
+/* =========================================== CARDS =========================================== */
+.card {
+    background-color: var(--kairos-bg-2);
+    border-radius: 10px;
+    padding: 20px;
+    color: #ffd700;
+    margin: 20px auto;
+    box-shadow: 0 4px 8px rgba(0,0,0,.3);
+    max-width: 90%;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+    .card-body .btn {
+        width: 90%;
+    }
+
+.card h3 {
+    color: #ffd700;
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+.card p {
+    font-size: 16px;
+    color: #ffffff;
+}
+
+/* Botões de ação dentro dos cards */
+.filtro-btn {
+    background-color: #ffb100;
+    color: #0f1b22;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    width: 100%;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+    .filtro-btn:hover {
+        background-color: #e59a00;
+    }
+
+    .filtro-btn:focus {
+        outline: none;
+        box-shadow: 0 0 5px rgba(255,177,0,.6);
+    }
+
+    .filtro-btn.ativo {
+        background-color: #ff8c00;
+        color: #ffffff;
+        border: 2px solid #0f1b22;
+        box-shadow: 0 0 8px rgba(255,140,0,.8);
+        transform: scale(1.05);
+    }
+
+/* Botão aprovar */
+.aprovar {
+    background-color: #28a745;
+    color: #0f1b22;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    width: 100%;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+    .aprovar:hover {
+        background-color: #218838;
+    }
+
+    .aprovar:focus {
+        outline: none;
+        box-shadow: 0 0 5px rgba(40,167,69,.6);
+    }
+
+/* Botão Cancelar */
+.cancelar {
+    background-color: #dc3545; /* Vermelho */
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    width: 100%;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+    .cancelar:hover {
+        background-color: #c82333; /* Tom de vermelho mais escuro ao passar o mouse */
+    }
+
+    .cancelar:focus {
+        outline: none;
+        box-shadow: 0 0 5px rgba(220,53,69,.6); /* Efeito de foco com sombra */
+    }
+
+
+/* =========================================== SELECT2 (Sintomas) =========================================== */
+#selectSintomas {
+    width: 100% !important;
+    background-color: #1f2d38 !important;
+    color: #ffd700 !important;
+    border: 1px solid #ffb100 !important;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 16px;
+    appearance: none !important;
+    box-sizing: border-box;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.select2-container--default .select2-selection--multiple {
+    background-color: #1f2d38 !important;
+    border: 1px solid #ffb100 !important;
+    color: #ffd700 !important;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+.select2-container--default .select2-results__option {
+    background-color: #1f2d38 !important;
+    color: #ffd700 !important;
+    padding: 10px;
+    font-size: 16px;
+}
+
+.select2-container--default .select2-search__field {
+    color: #ffffff !important;
+    background-color: #1f2d38 !important;
+}
+
+.select2-container--default .select2-results__option[aria-selected=true] {
+    background-color: #0f1b22 !important;
+    color: #ffd700 !important;
+}
+
+#selectSintomas:focus,
+.select2-container--default .select2-selection--multiple:focus {
+    border-color: #ffd700 !important;
+    box-shadow: 0 0 5px rgba(255,177,0,.6) !important;
+}
+
+.select2-container--default .select2-selection__choice {
+    background-color: #0f1b22 !important;
+    color: #ffd700 !important;
+    border: 1px solid #ffd700 !important;
+}
+
+/* =========================================== LISTAS =========================================== */
+#listaEspecialistasRecomendados, #listaLocais, #listaExercicios, #listaCompromissos, #listaCancelamento {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #2e3a46;
+    border-radius: 10px;
+}
+
+    #listaEspecialistasRecomendados h4, #listaLocais h4, #listaExercicios h4, #listaCompromissos h4, # listaCancelamento h4 {
+        font-size: 20px;
+        color: #ffffff;
+        margin-bottom: 15px;
+    }
+
+#especialistasList, #locaisList, #exerciciosList, #compromissosList, #cancelarList {
+    list-style: none;
+    padding: 0;
+}
+
+    #especialistasList li, #locaisList li, #exerciciosList li, #compromissosList li, #cancelarList li {
+        font-size: 16px;
+        color: #fff;
+        cursor: pointer;
+        padding: 10px;
+        background-color: #34495e;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        text-align: left;
+    }
+
+        #especialistasList li:hover, #locaisList li:hover, #exerciciosList li:hover, #compromissosList li:hover, #cancelarList li:hover {
+            background-color: #1abc9c;
+        }
+
+#localSelecionado {
+    text-align: left;
+    padding-left: 10px;
+}
+
+/* Destaque do card (sem alterar interiores) */
+.card-destaque {
+    border: 3px solid #0f1b22;
+    box-shadow: 0 0 15px rgba(255,140,0,.7);
+    transform: scale(1.05);
+    transition: all .3s ease-in-out;
+    margin-bottom: 40px;
+}
+
+    .card-destaque h3 {
+        color: #ffd700 !important;
+        text-shadow: none !important;
+    }
+
+    .card-destaque * {
+        transform: none !important;
+        color: inherit !important;
+        text-shadow: none !important;
+    }
+
+
+/* ===================== Estilo para o select de Especialidades ===================== */
+
+#selectEspecialista {
+    width: 100% !important;
+    padding: 10px 16px;
+    border: 1px solid #ffb100 !important; /* Borda dourada, mesma do select de sintomas */
+    border-radius: 5px; /* Borda arredondada para seguir o estilo da página */
+    font-size: 16px;
+    color: #ffd700 !important; /* Cor dourada do texto */
+    background-color: #1f2d38 !important; /* Fundo escuro igual ao de sintomas */
+    background-image: none !important;
+    appearance: none !important; /* Remove a setinha padrão do select */
+    cursor: pointer;
+    box-sizing: border-box;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+    /* Estilo para as opções do select */
+    #selectEspecialista option {
+        background-color: #1f2d38 !important; /* Fundo escuro igual ao de sintomas */
+        color: #ffd700 !important; /* Texto dourado nas opções */
+        padding: 10px 16px;
+        font-size: 16px;
+    }
+
+        /* Estilo para o hover nas opções */
+        #selectEspecialista option:hover {
+            background-color: #34495e !important; /* Fundo escuro mais claro no hover */
+            color: #fff !important; /* Cor branca no hover */
+        }
+
+    /* Estilo para o foco (quando o select está ativo) */
+    #selectEspecialista:focus {
+        border-color: #ffd700 !important; /* Borda dourada ao focar */
+        box-shadow: 0 0 5px rgba(255, 177, 0, 0.6) !important; /* Sombra dourada ao focar */
+    }
+
+        /* Estilo para o item selecionado (com o foco) */
+        #selectEspecialista:focus + .dropdown-content,
+        #selectEspecialista:hover + .dropdown-content {
+            display: block;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+        }
+
+/* ===================== Botão de alternância de opções ===================== */
+
+/* Estilo do contêiner do botão */
+.toggle-container {
+    display: flex;
+    justify-content: flex-start; /* Alinha o botão à esquerda */
+    align-items: center;
+    margin: 20px;
+}
+
+/* Estilo do botão (inicialmente azul) */
+.toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #2196F3; /* Cor azul do botão */
+    border: none;
+    border-radius: 50px; /* Bordas arredondadas para o botão */
+    padding: 10px 20px; /* Largura e altura do botão */
+    width: 200px; /* Largura do botão */
+    height: 40px; /* Altura do botão */
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* Rótulos à esquerda e à direita (sem destaque) */
+.label-left, .label-right {
+    font-size: 14px;
+    color: white; /* Cor do texto */
+    user-select: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.label-left {
+    left: 10px;
+}
+
+.label-right {
+    right: 10px;
+}
+
+/* Círculo dourado que se move */
+.circle {
+    width: 70px; /* Largura do círculo */
+    height: 40px; /* Tamanho do círculo */
+    background-color: #ffd700; /* Cor dourada do círculo */
+    border-radius: 40px; /* Bordas arredondadas para o círculo */
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 5px; /* Inicia à esquerda */
+    z-index: 1; /* Faz o círculo ficar por cima do texto */
+    transition: left 0.3s ease; /* Transição suave do movimento */
+}
+
+/* Texto dentro do círculo (com "Hoje" ou "Todos") */
+.circle-text {
+    font-size: 14px;
+    color: #fff; /* Cor do texto dentro do círculo */
+    font-weight: bold; /* Texto "Hoje" ou "Todos" em negrito */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Quando o botão está à esquerda, o texto dentro do círculo é "Hoje" */
+.toggle-btn:not(.active) .circle-text {
+    content: "Hoje"; /* Texto dentro do círculo */
+}
+
+/* Quando o botão está à direita, o texto dentro do círculo é "Todos" */
+.toggle-btn.active .circle-text {
+    content: "Todos"; /* Texto dentro do círculo */
+}
+
+/* Quando o botão está à esquerda, o texto da esquerda fica em negrito */
+.toggle-btn:not(.active) .label-left {
+    font-weight: bold;
+}
+
+/* O texto da opção não selecionada fica mais escuro */
+.toggle-btn.active .label-left {
+    color: rgba(255, 255, 255, 0.6); /* Texto da esquerda fica mais escuro */
+}
+
+/* Quando o botão está à direita, o texto da direita fica em negrito */
+.toggle-btn.active .label-right {
+    font-weight: bold;
+}
+
+/* Estilo do botão quando o círculo estiver ativado para a direita */
+.toggle-btn.active {
+    background-color: #2196F3; /* Cor do botão quando o círculo está à direita */
+}
+
+    /* Movendo o círculo para a direita quando a classe 'active' for adicionada */
+    .toggle-btn.active .circle {
+        left: 125px; /* Mover o círculo para a direita */
+    }
+
+
+/* =========================================== RESPONSIVIDADE =========================================== */
+/* Só mudamos --header-h; logo, header e padding-top acompanham automaticamente */
+
+@media (max-width: 1024px) {
+    :root {
+        --header-h: 120px;
+    }
+    /* logo ~100px */
+    .card {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --header-h: 100px;
+    }
+    /* logo ~80px */
+    .card {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --header-h: 90px;
+    }
+    /* logo ~70px */
+    .card {
+        max-width: 100%;
+    }
+}
+
+
+/* ===== FIX 1: header sempre por cima e sem cortar nada ===== */
+#header,
+header {
+    overflow: visible !important; /* se algum wrapper tiver overflow:hidden, libera */
+    z-index: 3000 !important; /* garante topo da pilha */
+    position: fixed !important; /* não deixa "cair" pro fluxo */
+}
+
+/* altura confortável (ajuste se sua logo crescer) */
+:root {
+    --header-h: 160px;
+}
+/* era 140; aumentamos a caixa do header */
+header {
+    min-height: var(--header-h) !important;
+    padding: 20px 30px !important;
+}
+
+/* ===== FIX 2: compensa o header fixo para o conteúdo não sobrepor ===== */
+
+/* Se existir uma toolbar logo abaixo do header, evite que ela suba por cima */
+#toolBar-container, .hero-section, .main-content {
+    position: relative;
+    z-index: 2000 !important; /* abaixo do header (que está com 3000) */
+}
+
+.hero-section,
+.main-content {
+    position: relative;
+    z-index: 0 !important; /* conteúdo normal */
+}
+
+/* ===== FIX 3: botão sair — garante círculo completo e centralização ===== */
+.btn-kairos.sair {
+    width: 64px; /* ligeiro aumento ajuda a “respirar” */
+    height: 64px;
+    padding: 4px;
+    border: 2px solid var(--kairos-gold);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    line-height: 1;
+    overflow: visible;
+}
+
+    /* ícone herda a cor e centraliza sem “puxar” baseline */
+    .btn-kairos.sair i {
+        display: block;
+        line-height: 1;
+        font-size: 22px; /* ajuste fino se preferir maior/menor */
+        pointer-events: none;
+    }
+
+/* ===== (opcional) ajuste da logo baseado na altura do header ===== */
+header .logo img {
+    height: calc(var(--header-h) - 40px) !important; /* padding vertical 20+20 */
+    width: auto;
+    object-fit: contain;
+}
+
+

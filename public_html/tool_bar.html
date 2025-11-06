@@ -1,0 +1,182 @@
+<!-- Caminho: /tool_bar.html -->
+
+<style>
+    /* ====================== NAV ====================== */
+    :root {
+        --header-h: 140px; /* já existe em home_paciente.css */
+        --toolbar-h: 84px; /* altura da toolbar */
+    }
+
+    /* Barra fixa logo abaixo do header */
+    nav {
+        position: fixed;
+        top: var(--header-h);
+        left: 0;
+        width: 100%;
+        height: var(--toolbar-h);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 24px;
+        background: #0f1b22;
+        color: #fff;
+        z-index: 30000; /* acima dos cards */
+        box-shadow: 0 4px 8px rgba(0,0,0,.4);
+    }
+
+    /* Empurra os cards para baixo da toolbar */
+    body {
+        padding-top: calc(var(--header-h) + var(--toolbar-h) + 16px);
+    }
+
+    /* Bloco esquerdo (hambúrguer + usuário) */
+    .nav-left {
+        display: flex;
+        flex-direction: column; /* hambúrguer em cima, usuário embaixo */
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    /* Ícone do hambúrguer */
+    #hamburger-icon {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 28px;
+        cursor: pointer;
+    }
+
+        #hamburger-icon span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: #fff;
+            border-radius: 2px;
+        }
+
+    /* Nome do usuário */
+    #usuario-container {
+        color: #ffd700;
+        font-size: 15px;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    /* Saudação e Data (lado direito) */
+    #greeting-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        text-align: right;
+        font-size: 14px;
+        color: #fff;
+    }
+
+    /* Dropdown fora do nav e sempre por cima */
+    #dropdown-container {
+        position: fixed;
+        top: calc(var(--header-h) + var(--toolbar-h));
+        left: 24px;
+        width: 400px;
+        background: #fff;
+        border-radius: 8px;
+        display: none;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, .3);
+        z-index: 100000; /* bem acima de tudo */
+    }
+
+        /* Mostrar o dropdown */
+        #dropdown-container.show {
+            display: block;
+        }
+
+    .dropdown-content {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+    }
+
+        /* Estilo para as opções do menu principal */
+        .dropdown-content a {
+            color: #000;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+        }
+
+            .dropdown-content a .icon {
+                margin-right: 10px;
+                font-size: 18px;
+            }
+
+            .dropdown-content a:hover {
+                background: #ddd;
+                border-radius: 5px;
+            }
+
+    /* Estilo para o submenu */
+    .dropdown-submenu {
+        display: none; /* Inicialmente oculto */
+        flex-direction: column;
+        padding-left: 20px; /* Recuo para o submenu */
+    }
+
+    /* Exibir o submenu quando a opção for clicada */
+    #dropdown-container .dropdown-item:hover + .dropdown-submenu {
+        display: block; /* Exibe o submenu ao passar o mouse */
+    }
+
+    /* Opções dentro do submenu */
+    .dropdown-submenu a {
+        font-size: 15px; /* Menor que o menu principal */
+        padding: 10px 16px;
+        color: #555; /* Cor um pouco mais escura para o submenu */
+    }
+
+        .dropdown-submenu a:hover {
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+
+    .dropdown-submenu .icon {
+        margin-right: 8px;
+    }
+  
+
+    /* (importante) evitar clipping/stacking nos wrappers dos cards */
+    .main-content, .cards-wrapper {
+        overflow: visible;
+    }
+
+</style>
+
+<!-- Menu de navegação -->
+<nav>
+    <!-- Bloco esquerdo (Hambúrguer + Usuário) -->
+    <div class="nav-left">
+        <div id="hamburger-icon">
+            <span></span><span></span><span></span>
+        </div>
+        <div id="usuario-container">
+            Bem-vindo, <span id="nomeUsuario">Carregando...</span>
+        </div>
+    </div>
+
+    <!-- Saudação e Data -->
+    <div id="greeting-container">
+        <span id="greeting"></span>
+        <span id="date-time"></span>
+    </div>
+</nav>
+
+<!-- Dropdown fora do nav -->
+<div id="dropdown-container">
+    <div class="dropdown-content"><!-- opções serão injetadas --></div>
+</div>
+
+
+<!-- Font Awesome (ícones) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
